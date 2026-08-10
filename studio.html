@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard Studio V3</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-file" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM14 3v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-user" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="icon-map" viewBox="0 0 24 24"><path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3zM9 3v15M15 6v15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="icon-save" viewBox="0 0 24 24"><path d="M5 3h12l2 2v16H5zM8 3v6h8V3M8 21v-7h8v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24"><path d="M8 8h11v13H8zM5 16H3V3h13v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="icon-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M9 9h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="icon-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo"><svg class="icon"><use href="#icon-spark"></use></svg></div>
+    <div>
+      <div class="brand-title">Storyboard Studio</div>
+      <div class="brand-sub">AI filmmaking workspace</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="projectName">No project</span>
+    <button id="openProject" class="top-btn"><svg class="icon"><use href="#icon-folder"></use></svg><span>Open project</span></button>
+    <button id="newProject" class="top-btn light"><svg class="icon"><use href="#icon-plus"></use></svg><span>New project</span></button>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="leftbar">
+    <div class="project-card">
+      <div class="project-dot"></div>
+      <div>
+        <b id="sideProject">Untitled</b>
+        <small id="sidePath">Select a PC folder</small>
+      </div>
+    </div>
+
+    <button class="side active" data-view="overview"><svg class="icon"><use href="#icon-home"></use></svg><span>Overview</span></button>
+    <button class="side" data-view="script"><svg class="icon"><use href="#icon-file"></use></svg><span>Script</span></button>
+    <button class="side" data-view="assets"><svg class="icon"><use href="#icon-user"></use></svg><span>Assets</span></button>
+    <button class="side" data-view="scenes"><svg class="icon"><use href="#icon-map"></use></svg><span>Scenes</span></button>
+    <button class="side" data-view="storyboard"><svg class="icon"><use href="#icon-grid"></use></svg><span>Storyboard</span></button>
+    <button class="side" data-view="chatgpt"><svg class="icon"><use href="#icon-spark"></use></svg><span>ChatGPT</span></button>
+
+    <div class="side-spacer"></div>
+    <div class="storage">
+      <small>LOCAL STORAGE</small>
+      <div id="storageLabel">PC folder not selected</div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section id="overviewView" class="view active">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">LOCAL AI FILMMAKING WORKSPACE</div>
+          <h1>Turn your story into a<br><em>visual storyboard.</em></h1>
+          <p>Use your existing ChatGPT browser session to analyze the story, generate visual assets, and build cinematic shot boards. Your project stays on your PC.</p>
+          <div class="hero-actions">
+            <button id="startProject" class="large-btn light"><svg class="icon"><use href="#icon-plus"></use></svg><span>Start with a story</span></button>
+            <button id="importConversation" class="large-btn"><svg class="icon"><use href="#icon-spark"></use></svg><span>Import ChatGPT conversation</span></button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="mini-label">PRODUCTION PIPELINE</div>
+          <div class="pipeline"><span>Story</span><i>-&gt;</i><span>Assets</span><i>-&gt;</i><span>Scenes</span><i>-&gt;</i><span>Shots</span></div>
+          <div class="pipeline second"><span>2x2</span><i>or</i><span>4x4</span><i>-&gt;</i><span>Storyboard</span></div>
+        </div>
+      </div>
+
+      <div class="section-title"><div><b>Project progress</b><small>Everything is stored in the selected PC folder.</small></div></div>
+      <div class="stats">
+        <div class="stat"><span>Chapters</span><b id="statChapters">0</b></div>
+        <div class="stat"><span>Characters</span><b id="statCharacters">0</b></div>
+        <div class="stat"><span>Locations</span><b id="statLocations">0</b></div>
+        <div class="stat"><span>Scenes</span><b id="statScenes">0</b></div>
+        <div class="stat"><span>Shots</span><b id="statShots">0</b></div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick" data-go="script"><b>01</b><strong>Story & chapters</strong><small>Import or paste your story.</small></button>
+        <button class="quick" data-go="assets"><b>02</b><strong>Visual assets</strong><small>Characters, locations and props.</small></button>
+        <button class="quick" data-go="scenes"><b>03</b><strong>Scene breakdown</strong><small>Build cinematic scenes.</small></button>
+        <button class="quick" data-go="storyboard"><b>04</b><strong>Storyboard grid</strong><small>2x2, 4x4 and shot cards.</small></button>
+      </div>
+    </section>
+
+    <section id="scriptView" class="view">
+      <div class="page-head">
+        <div><div class="eyebrow">STEP 01</div><h2>Story & Script</h2><p>Paste your story or import the visible ChatGPT conversation.</p></div>
+        <div class="head-actions"><button id="importChat" class="btn"><svg class="icon"><use href="#icon-spark"></use></svg><span>Import from ChatGPT</span></button><button id="analyzeStory" class="btn light"><svg class="icon"><use href="#icon-eye"></use></svg><span>Analyze story</span></button></div>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <div class="panel-head"><b>Story</b><span id="wordCount">0 words</span></div>
+          <textarea id="story" class="story-editor" placeholder="Paste your story here..."></textarea>
+          <div class="panel-foot"><button id="saveStory" class="btn light"><svg class="icon"><use href="#icon-save"></use></svg><span>Save to PC</span></button></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><b>AI structure</b><span>ChatGPT Web</span></div>
+          <div class="ai-flow">
+            <div>Story analysis</div><i>v</i><div>Character Bible</div><i>v</i><div>Location Bible</div><i>v</i><div>Scenes + Shots</div>
+          </div>
+          <div class="hint">The extension sends a structured prompt to ChatGPT Web. No API key is used.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><b>Chapters</b><button id="addChapter" class="btn"><svg class="icon"><use href="#icon-plus"></use></svg><span>Add chapter</span></button></div>
+        <div id="chapters" class="rows"></div>
+      </div>
+    </section>
+
+    <section id="assetsView" class="view">
+      <div class="page-head">
+        <div><div class="eyebrow">STEP 02</div><h2>Visual Assets</h2><p>Build a reusable visual bible and generate references through ChatGPT Web.</p></div>
+        <div class="head-actions">
+          <button id="extractCharacters" class="btn"><svg class="icon"><use href="#icon-user"></use></svg><span>Extract characters from story</span></button>
+          <button id="generateAllAssets" class="btn light"><svg class="icon"><use href="#icon-image"></use></svg><span>Generate all references</span></button>
+        </div>
+      </div>
+
+      <div id="characterExtractionPanel" class="extraction-panel">
+        <div>
+          <b>Character extraction</b>
+          <small>Analyze the story, then generate reference images for characters, locations and props one by one.</small>
+        </div>
+        <div class="extraction-actions">
+          <span id="characterExtractionStatus">Ready</span>
+          <button id="extractCharactersInline" class="btn light"><svg class="icon"><use href="#icon-user"></use></svg><span>Extract Characters</span></button>
+        </div>
+      </div>
+
+      <div class="asset-tabs">
+        <button class="asset-tab active" data-asset="characters">Characters <span id="characterCount">0</span></button>
+        <button class="asset-tab" data-asset="locations">Locations <span id="locationCount">0</span></button>
+        <button class="asset-tab" data-asset="props">Props <span id="propCount">0</span></button>
+      </div>
+
+      <div id="characterAssetPane" class="asset-pane active">
+        <div class="panel-head"><div><b>Character library</b><small>Keep the same face, body, clothing and style across shots.</small></div><button id="addCharacter" class="btn"><svg class="icon"><use href="#icon-plus"></use></svg><span>Character</span></button></div>
+        <div id="characters" class="asset-cards"></div>
+        <div id="characterBiblePanel" class="panel bible-panel">
+          <div class="panel-head"><div><b id="characterBibleTitle">Character Bible</b><small>Complete editable character data.</small></div><div class="row-actions"><button id="closeCharacterBible" class="btn"><svg class="icon"><use href="#icon-x"></use></svg><span>Close</span></button><button id="saveCharacterBible" class="btn light"><svg class="icon"><use href="#icon-save"></use></svg><span>Save Bible</span></button></div></div>
+          <div id="characterBibleSummary" class="bible-summary"></div>
+          <textarea id="characterBibleEditor" class="prompt-editor" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div id="locationAssetPane" class="asset-pane">
+        <div class="panel-head"><div><b>Location library</b><small>Store environment descriptions and reference images.</small></div><button id="addLocation" class="btn"><svg class="icon"><use href="#icon-plus"></use></svg><span>Location</span></button></div>
+        <div id="locations" class="asset-cards"></div>
+      </div>
+      <div id="propAssetPane" class="asset-pane">
+        <div class="panel-head"><div><b>Prop library</b><small>Important objects and artifacts.</small></div><button id="addProp" class="btn"><svg class="icon"><use href="#icon-plus"></use></svg><span>Prop</span></button></div>
+        <div id="props" class="asset-cards"></div>
+      </div>
+    </section>
+
+    <section id="scenesView" class="view">
+      <div class="page-head">
+        <div><div class="eyebrow">STEP 03</div><h2>Scenes</h2><p>Turn chapters into scenes and then into cinematic shots.</p></div>
+        <button id="addScene" class="btn"><svg class="icon"><use href="#icon-plus"></use></svg><span>Scene</span></button>
+        <button id="generateScenes" class="btn light"><svg class="icon"><use href="#icon-spark"></use></svg><span>Generate scenes + shots</span></button>
+      </div>
+      <div class="panel">
+        <div id="scenes" class="scene-cards"></div>
+      </div>
+    </section>
+
+    <section id="storyboardView" class="view">
+      <div class="page-head">
+        <div><div class="eyebrow">STEP 04</div><h2>Storyboard</h2><p>Arrange shots into 2x2 or 4x4 visual boards.</p></div>
+        <div class="board-controls">
+          <button class="layout-btn active" data-layout="2">2 x 2</button>
+          <button class="layout-btn" data-layout="4">4 x 4</button>
+          <button id="addShot" class="btn"><svg class="icon"><use href="#icon-plus"></use></svg><span>Shot</span></button>
+          <button id="generateBoard" class="btn light"><svg class="icon"><use href="#icon-spark"></use></svg><span>Generate board prompts</span></button>
+        </div>
+      </div>
+      <div class="board-meta"><span id="boardTitle">Chapter 01 / Scene 01</span><span id="boardCount">0 shots</span></div>
+      <div id="storyboardGrid" class="storyboard-grid grid-2"></div>
+      <div class="board-export"><button id="saveBoard" class="btn"><svg class="icon"><use href="#icon-save"></use></svg><span>Save board data</span></button><button id="captureImages" class="btn light"><svg class="icon"><use href="#icon-image"></use></svg><span>Capture ChatGPT images</span></button></div>
+    </section>
+
+    <section id="chatgptView" class="view">
+      <div class="page-head">
+        <div><div class="eyebrow">BROWSER AI</div><h2>ChatGPT Web</h2><p>Your logged-in ChatGPT session is the AI engine. No API is called.</p></div>
+        <button id="openChat" class="btn light"><svg class="icon"><use href="#icon-spark"></use></svg><span>Open ChatGPT</span></button>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><b>Prompt</b><span id="status">Ready</span></div>
+        <textarea id="prompt" class="prompt-editor" placeholder="Generated prompt..."></textarea>
+        <div class="row-actions"><button id="copyPrompt" class="btn"><svg class="icon"><use href="#icon-copy"></use></svg><span>Copy</span></button><button id="sendPrompt" class="btn light"><svg class="icon"><use href="#icon-send"></use></svg><span>Send to ChatGPT</span></button></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><b>Latest assistant response</b><button id="readResponse" class="btn"><svg class="icon"><use href="#icon-eye"></use></svg><span>Read response</span></button></div>
+        <pre id="response" class="response"></pre>
+        <div class="row-actions"><button id="applyJSON" class="btn light"><svg class="icon"><use href="#icon-save"></use></svg><span>Apply character JSON</span></button><button id="listImages" class="btn"><svg class="icon"><use href="#icon-image"></use></svg><span>List generated images</span></button></div>
+        <div id="imageList" class="captured-images"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="studio.js"></script>
+</body>
+</html>

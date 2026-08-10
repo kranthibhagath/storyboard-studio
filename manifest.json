@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Storyboard Studio - Local V3",
+  "version": "0.3.0",
+  "description": "Local AI storyboard studio using ChatGPT Web, PC folder storage, asset generation and storyboard grids.",
+  "action": {
+    "default_title": "Open Storyboard Studio"
+  },
+  "permissions": [
+    "tabs",
+    "scripting",
+    "downloads",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["chatgpt-connector.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
